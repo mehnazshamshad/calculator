@@ -1,0 +1,128 @@
+<!DOCTyPE html>
+<html lang="en">
+    <head>
+        <meta name="author" content="mehnaz">
+         <meta name="description" content="calculator">
+         <style>
+            body{
+                height: 100vh;
+                display: flex;
+                justify-content:center;
+                flex-direction: column;
+                align-items: center;
+                background: linear-gradient(135deg,#4facfe,#00f2fe);;
+                font-family: Arial;
+            }
+            .container{
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+                background-color:#F4A460;
+                padding: 15px;
+                border-radius: 12px;
+                width: 370px;
+                height:370px;
+                justify-content: center;
+                margin-top: 20px;
+                box-shadow:0  0.8;
+            }
+            .container input{
+                width:340px;
+                height:50px;
+                font-size: 20px;
+                margin-bottom: 10px;
+                text-align: right;
+                padding: 10px;
+                border: none;
+                background-color: aliceblue;
+                box-shadow:0.8;
+            }
+           .button{
+           display: grid;
+           grid-template-columns: repeat(4,80px);
+           gap: 10px;
+           border-radius: 12px;
+           }
+           button{
+            width:80px;
+            height:50px;
+            font-size:20px;
+            border:2px solid black;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+           }
+           .main{
+            letter-spacing: 3px;
+            align-items: center;
+            justify-content: center;
+            display:flex;
+             flex-direction:column;
+              align-items:center;
+              color: rgb(74, 19, 3);
+           }
+           .zero{
+            grid-column: span 2;
+            width: 170px;
+           }
+         </style>
+    </head>
+      <body>
+        <div class="main">
+            <h1>Calculator</h1>
+            </div>
+        <div class="container">
+            <input type="text" id="input">
+            
+            <div class="button">
+                <button onclick="clearDisplay()">C</button>
+                <button onclick="deleteLast()">DEL</button>
+                <button onclick="appendvalue('/')">/</button>
+                <button onclick="appendvalue('*')">*</button>
+
+                <button onclick="appendvalue('7')">7</button>
+                <button onclick="appendvalue('8')">8</button>
+                <button onclick="appendvalue('9')">9</button>
+                <button onclick="appendvalue('-')">-</button>
+
+                <button onclick="appendvalue('4')">4</button>
+                <button onclick="appendvalue('5')">5</button>
+                <button onclick="appendvalue('6')">6</button>
+                <button onclick="appendvalue('+')">+</button>
+
+                <button onclick="appendvalue('1')">1</button>
+                <button onclick="appendvalue('2')">2</button>
+                <button onclick="appendvalue('3')">3</button>
+                <button onclick="calculate('=')">=</button>
+
+                <button onclick="appendvalue('0')"class="zero">0</button>
+                <button onclick="appendvalue('.')">.</button>
+        </div>
+        </div> 
+         <script>
+            let display=document.getElementById("input");
+            function appendvalue(value){
+                display.value += value;
+            }
+            function clearDisplay(){
+                display.value ="";
+            }
+             
+            function deleteLast(){
+                display.value =display.value.slice(0, -1)
+            }
+
+            function calculate(){
+                try{
+                    display.value=eval(display.value)
+                }
+                catch{
+                    display.value="Error"
+                }
+            }
+        </script>  
+        
+      </body>
+     
+    </html>
+
